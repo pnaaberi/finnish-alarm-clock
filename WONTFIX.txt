@@ -1,0 +1,11 @@
+# WONTFIX Scope Wall
+
+Intentional non-goals. Do not add these without explicit owner approval:
+
+1. No cloud sync, user accounts, network listeners, HTTP clients, or telemetry.
+2. No game-controller or haptic vibration drivers (`vibration_enabled` stays `False`).
+3. No third-party pip dependencies; stdlib + system KDE/Qt6/DBus packages only.
+4. No external web-font downloads or CDN assets.
+5. No blocking `kdialog` modal popups for ordinary editor feedback.
+6. No periodic `systemctl` subprocess polling loops in the tray process.
+7. No automatic audio playback during automated tests or CI verification.

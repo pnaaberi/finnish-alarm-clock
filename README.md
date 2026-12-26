@@ -19,8 +19,7 @@ The first setup needs:
 - `systemctl` and `systemd-analyze` with a working `systemctl --user` manager
 - PipeWire/PulseAudio playback through `paplay` or `pw-play`
 - `/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga`
-- For the tray: KDE Plasma, `kdialog`, Python D-Bus bindings, GTK 3, and GObject
-  introspection bindings
+- For the desktop instrument and tray: KDE Plasma, PyQt6 (`QtWidgets`, `QtSvg`, `QtDBus`), and Python D-Bus bindings
 
 The app plays sound. It does not control or promise device vibration.
 
@@ -195,12 +194,12 @@ record and residual-risk notes.
 
 ## Development and checks
 
-This project is plain Python and shell. Basic non-audio checks:
+This project uses a strict layered architecture (`core/`, `runtime/`, `ui/`) guarded by deterministic repo gates (`AGENTS.md`, `MAP.md`, `LAWS.md`, `WONTFIX.txt`, `laws.lock`). Run the full verification gate (zero audio playback):
 
 ```sh
+python3 scripts/verify.py
 ./finnish-alarm --help
-./finnish-alarm status
-python3 -m py_compile finnish_alarm.py finnish_alarm_tray.py
+./finnish-alarm status --perf
 ```
 
 Do not run `test` during automated checks unless audio playback is intended.
